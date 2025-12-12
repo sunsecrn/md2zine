@@ -7,7 +7,7 @@ const SOURCE_KEY = "md2zine.source";
 const isClient = typeof window !== "undefined";
 
 const defaultSettings: Settings = {
-  columns: 1,
+  columns: 1 as const,
   columnWidth: 40,
   gutter: 4,
   justify: true,
@@ -98,7 +98,7 @@ const persist = (key: string, value: unknown) => {
 
 export const useDocStore = create<DocState>((set, get) => {
   const persisted = load(SETTINGS_KEY, defaultSettings);
-  const safeSettings: Settings = { ...defaultSettings, ...persisted, columns: 1 };
+  const safeSettings: Settings = { ...defaultSettings, ...persisted, columns: 1 as const };
 
   return {
     source: load(SOURCE_KEY, defaultSource),
@@ -108,7 +108,7 @@ export const useDocStore = create<DocState>((set, get) => {
       persist(SOURCE_KEY, source);
     },
     updateSettings: (partial: Partial<Settings>) => {
-      const next = { ...get().settings, ...partial, columns: 1 };
+      const next: Settings = { ...get().settings, ...partial, columns: 1 as const };
       set({ settings: next });
       persist(SETTINGS_KEY, next);
     },

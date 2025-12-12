@@ -1,4 +1,5 @@
 import Editor, { useMonaco } from "@monaco-editor/react";
+import * as Monaco from "monaco-editor";
 import { useEffect, useMemo } from "react";
 import { useDocStore } from "../state/store";
 import { debounce } from "../utils/debounce";
@@ -33,7 +34,7 @@ export default function EditorPane() {
         });
         const trimmed = textUntil.trimStart();
         const hasPrefix = trimmed.startsWith(":::");
-        const replaceRange: monaco.IRange = hasPrefix
+        const replaceRange: Monaco.IRange = hasPrefix
           ? {
               startLineNumber: position.lineNumber,
               startColumn: position.column,
@@ -47,25 +48,25 @@ export default function EditorPane() {
               endColumn: position.column,
             };
 
-        const suggestions: monaco.languages.CompletionItem[] = [
+        const suggestions: Monaco.languages.CompletionItem[] = [
           {
             label: "center-quote",
-            kind: monaco.languages.CompletionItemKind.Snippet,
+            kind: Monaco.languages.CompletionItemKind.Snippet,
             insertText: hasPrefix
               ? "center-quote\n${1:Centered quote}\n:::"
               : ":::center-quote\n${1:Centered quote}\n:::",
-            insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+            insertTextRules: Monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
             detail: "Insert a centered quote block",
             documentation: "Creates a :::center-quote block.\nContent is centered in the preview.",
             range: replaceRange,
           },
           {
             label: "ascii-text",
-            kind: monaco.languages.CompletionItemKind.Snippet,
+            kind: Monaco.languages.CompletionItemKind.Snippet,
             insertText: hasPrefix
               ? "ascii-text font=${1|Big,Poison,Slant,Standard,Banner,Bloody,Bubble,Cyberlarge,Patorjk-HeX,Univers,Bracket,Paren,Bars,Underline,Equals,Bracket-Center,Paren-Center,Bars-Center,Underline-Center,Equals-Center|} align=${2|left,center,right|} ${3:Your Title}"
               : ":::ascii-text font=${1|Big,Poison,Slant,Standard,Banner,Bloody,Bubble,Cyberlarge,Patorjk-HeX,Univers,Bracket,Paren,Bars,Underline,Equals,Bracket-Center,Paren-Center,Bars-Center,Underline-Center,Equals-Center|} align=${2|left,center,right|} ${3:Your Title}",
-            insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+            insertTextRules: Monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
             detail: "Insert an ascii-text block",
             documentation:
               "Renders ASCII text with figlet or simple styles.\nParams:\n- font (figlet or simple)\n- align (left, center, right)",
